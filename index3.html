@@ -1,0 +1,2200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HH Goa 2026 - Builder Badge</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700;800&display=swap');
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+
+            margin: 0;
+
+            font-family: 'DM Sans', sans-serif;
+
+            min-height: 100vh;
+
+            background:
+                radial-gradient(circle at top left,
+                    #164d36,
+                    transparent 30%),
+                radial-gradient(circle at bottom right,
+                    #74163f,
+                    transparent 30%),
+                #061b13;
+
+            color: white;
+        }
+
+        .title-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .panel {
+
+            box-shadow:
+                0 25px 70px rgba(0, 0, 0, 0.45);
+        }
+
+        input:focus {
+
+            outline: none;
+
+            border-color: #f4b400;
+
+            box-shadow:
+                0 0 0 3px rgba(244, 180, 0, 0.12);
+        }
+
+        canvas {
+
+            width: 100%;
+
+            height: auto;
+
+            display: block;
+        }
+
+        .upload-box:hover {
+
+            border-color: #f4b400;
+
+            background:
+                rgba(244, 180, 0, 0.05);
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+
+    <header class="text-center px-4 pt-8 pb-6">
+
+        <div class="inline-flex items-center gap-2
+        px-4 py-2 rounded-full
+        bg-yellow-400/10
+        border border-yellow-400/30
+        text-yellow-300
+        text-xs font-bold
+        tracking-widest uppercase">
+
+            🌴 HACKER HOUSE GOA 2026
+
+        </div>
+
+
+        <h1 class="title-font
+        text-4xl sm:text-5xl
+        font-bold mt-5">
+
+            Builder Badge Generator
+
+        </h1>
+
+
+        <p class="text-gray-400 mt-3">
+
+            Create your own Goa-inspired
+            builder identification badge.
+
+        </p>
+
+    </header>
+
+
+
+    <!-- =====================================================
+     MAIN
+===================================================== -->
+
+    <main class="w-full max-w-6xl
+    mx-auto px-4 pb-12">
+
+        <div class="grid lg:grid-cols-2
+        gap-8 items-start">
+
+
+            <!-- =================================================
+             EDITOR
+        ================================================== -->
+
+            <section class="panel
+            bg-[#0b291e]
+            border border-green-900
+            rounded-3xl
+            p-6">
+
+
+                <h2 class="text-xl
+                font-bold mb-6">
+
+                    ⚙️ Customize Badge
+
+                </h2>
+
+
+
+                <!-- PHOTO -->
+
+                <div class="mb-5">
+
+                    <label class="text-xs
+                    uppercase
+                    tracking-widest
+                    text-gray-400
+                    font-bold">
+
+                        Profile Photo
+
+                    </label>
+
+
+                    <label class="upload-box
+                    mt-2
+                    flex flex-col
+                    items-center
+                    justify-center
+                    h-32
+                    rounded-2xl
+                    border-2
+                    border-dashed
+                    border-green-800
+                    cursor-pointer
+                    transition">
+
+
+                        <div class="text-4xl mb-2">
+
+                            📸
+
+                        </div>
+
+
+                        <span id="uploadLabel" class="text-sm
+                        text-gray-400">
+
+                            Click to upload your photo
+
+                        </span>
+
+
+                        <input type="file" id="imageInput" accept="image/*" class="hidden"
+                            onchange="handleImageUpload(event)">
+
+                    </label>
+
+                </div>
+
+
+
+                <!-- NAME -->
+
+                <div class="mb-4">
+
+                    <label class="text-xs uppercase
+                    tracking-widest
+                    text-gray-400
+                    font-bold">
+
+                        Full Name
+
+                    </label>
+
+
+                    <input type="text" id="inputName" value="YOUR NAME" oninput="render()" class="w-full mt-2
+                    px-4 py-3
+                    rounded-xl
+                    bg-[#061810]
+                    border border-green-900
+                    text-white" placeholder="Enter your name">
+
+                </div>
+
+
+
+                <!-- ROLE -->
+
+                <div class="mb-4">
+
+                    <label class="text-xs uppercase
+                    tracking-widest
+                    text-gray-400
+                    font-bold">
+
+                        Role / Stack
+
+                    </label>
+
+
+                    <input type="text" id="inputStack" value="FULL STACK DEVELOPER" oninput="render()" class="w-full mt-2
+                    px-4 py-3
+                    rounded-xl
+                    bg-[#061810]
+                    border border-green-900
+                    text-white" placeholder="Example: AI Developer">
+
+                </div>
+
+
+
+                <!-- BUILDER CLASS -->
+
+                <div class="mb-4">
+
+                    <label class="text-xs uppercase
+                    tracking-widest
+                    text-gray-400
+                    font-bold">
+
+                        Builder Class
+
+                    </label>
+
+
+                    <input type="text" id="inputTitle" value="TERMINAL WIZARD" oninput="render()" class="w-full mt-2
+                    px-4 py-3
+                    rounded-xl
+                    bg-[#061810]
+                    border border-green-900
+                    text-white" placeholder="Example: AI BUILDER">
+
+                </div>
+
+
+
+                <!-- BUILDER ID -->
+
+                <div class="mb-4">
+
+                    <label class="text-xs uppercase
+                    tracking-widest
+                    text-gray-400
+                    font-bold">
+
+                        Builder ID / Barcode
+
+                    </label>
+
+
+                    <input type="text" id="inputID" value="HH-GOA-7757" oninput="updateBarcode()" class="w-full mt-2
+                    px-4 py-3
+                    rounded-xl
+                    bg-[#061810]
+                    border border-green-900
+                    text-white" placeholder="HH-GOA-0000">
+
+                </div>
+
+
+
+                <!-- DATE -->
+
+                <div class="mb-4">
+
+                    <label class="text-xs uppercase
+                    tracking-widest
+                    text-gray-400
+                    font-bold">
+
+                        Event Date
+
+                    </label>
+
+
+                    <input type="text" id="inputDate" value="28 - 31 OCT 2026" oninput="render()" class="w-full mt-2
+                    px-4 py-3
+                    rounded-xl
+                    bg-[#061810]
+                    border border-green-900
+                    text-white">
+
+                </div>
+
+
+
+                <!-- BEACH BAG -->
+
+                <div class="mb-5">
+
+                    <label class="text-xs uppercase
+                    tracking-widest
+                    text-gray-400
+                    font-bold">
+
+                        🌴 Beach Bag
+
+                    </label>
+
+
+                    <input type="text" id="bag1" value="COCONUT" oninput="render()" class="w-full mt-2
+                    px-4 py-3
+                    rounded-xl
+                    bg-[#061810]
+                    border border-green-900
+                    text-white" placeholder="Item 1">
+
+
+                    <input type="text" id="bag2" value="VS CODE" oninput="render()" class="w-full mt-2
+                    px-4 py-3
+                    rounded-xl
+                    bg-[#061810]
+                    border border-green-900
+                    text-white" placeholder="Item 2">
+
+
+                    <input type="text" id="bag3" value="LO-FI BEATS" oninput="render()" class="w-full mt-2
+                    px-4 py-3
+                    rounded-xl
+                    bg-[#061810]
+                    border border-green-900
+                    text-white" placeholder="Item 3">
+
+                </div>
+
+
+
+                <!-- BUTTONS -->
+
+                <div class="grid
+                grid-cols-1
+                sm:grid-cols-3
+                gap-3">
+
+
+                    <button onclick="downloadImage()" class="py-3 px-3
+                    rounded-xl
+                    bg-yellow-400
+                    hover:bg-yellow-300
+                    text-black
+                    font-bold
+                    transition flex items-center justify-center gap-2">
+
+                        📥 Download
+
+                    </button>
+
+
+                    <button onclick="shareToX()" class="py-3 px-3
+                    rounded-xl
+                    bg-black
+                    hover:bg-slate-900
+                    border border-slate-700
+                    text-white
+                    font-bold
+                    transition flex items-center justify-center gap-2">
+
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                        Share on X
+
+                    </button>
+
+
+                    <button onclick="resetBadge()" class="py-3 px-3
+                    rounded-xl
+                    bg-pink-600
+                    hover:bg-pink-500
+                    text-white
+                    font-bold
+                    transition flex items-center justify-center gap-2">
+
+                        🔄 Reset
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+             PREVIEW
+        ================================================== -->
+
+            <section class="flex
+            flex-col
+            items-center">
+
+
+                <div class="w-full
+                max-w-[600px]
+                rounded-3xl
+                overflow-hidden
+                bg-black
+                border border-green-900
+                shadow-2xl">
+
+
+                    <canvas id="previewCanvas" width="900" height="1200">
+                    </canvas>
+
+
+                </div>
+
+
+                <p class="text-gray-500
+                text-xs mt-4">
+
+                    Preview updates automatically
+
+                </p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+
+    <script>
+
+
+        let userImage = null;
+
+        let barcodeImage = null;
+
+
+        const canvas =
+            document.getElementById(
+                "previewCanvas"
+            );
+
+        const ctx =
+            canvas.getContext("2d");
+
+
+        canvas.width = 900;
+
+        canvas.height = 1200;
+
+
+
+
+        function handleImageUpload(event) {
+
+            const file =
+                event.target.files[0];
+
+
+            if (!file)
+                return;
+
+
+            document.getElementById(
+                "uploadLabel"
+            ).innerText =
+                file.name;
+
+
+            const reader =
+                new FileReader();
+
+
+            reader.onload =
+                function (e) {
+
+
+                    const img =
+                        new Image();
+
+
+                    img.onload =
+                        function () {
+
+                            userImage = img;
+
+                            render();
+
+                        };
+
+
+                    img.src =
+                        e.target.result;
+
+                };
+
+
+            reader.readAsDataURL(file);
+
+        }
+
+
+
+
+        function drawImageCover(
+            img,
+            x,
+            y,
+            w,
+            h
+        ) {
+
+            const imageRatio =
+                img.width /
+                img.height;
+
+
+            const targetRatio =
+                w / h;
+
+
+            let sw;
+
+            let sh;
+
+            let sx;
+
+            let sy;
+
+
+            if (
+                imageRatio >
+                targetRatio
+            ) {
+
+                sh =
+                    img.height;
+
+
+                sw =
+                    img.height *
+                    targetRatio;
+
+
+                sx =
+                    (img.width - sw) /
+                    2;
+
+
+                sy = 0;
+
+            }
+
+            else {
+
+                sw =
+                    img.width;
+
+
+                sh =
+                    img.width /
+                    targetRatio;
+
+
+                sx = 0;
+
+
+                sy =
+                    (img.height - sh) /
+                    2;
+
+            }
+
+
+            ctx.drawImage(
+                img,
+                sx,
+                sy,
+                sw,
+                sh,
+                x,
+                y,
+                w,
+                h
+            );
+        }
+
+
+
+        /* =====================================================
+           ROUNDED RECTANGLE
+        ===================================================== */
+
+        function roundedRect(
+            x,
+            y,
+            w,
+            h,
+            r
+        ) {
+
+            ctx.beginPath();
+
+
+            ctx.roundRect(
+                x,
+                y,
+                w,
+                h,
+                r
+            );
+
+
+            ctx.fill();
+
+        }
+
+
+
+        function drawStar(
+            x,
+            y,
+            size
+        ) {
+
+            ctx.save();
+
+
+            ctx.translate(
+                x,
+                y
+            );
+
+
+            ctx.beginPath();
+
+
+            for (
+                let i = 0;
+                i < 10;
+                i++
+            ) {
+
+
+                const angle =
+                    -Math.PI / 2 +
+                    i * Math.PI / 5;
+
+
+                const radius =
+                    i % 2 === 0
+                        ? size
+                        : size * 0.4;
+
+
+                const px =
+                    Math.cos(angle) *
+                    radius;
+
+
+                const py =
+                    Math.sin(angle) *
+                    radius;
+
+
+                if (i === 0)
+                    ctx.moveTo(px, py);
+
+                else
+                    ctx.lineTo(px, py);
+
+            }
+
+
+            ctx.closePath();
+
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+
+
+        function drawPalm(
+            x,
+            y,
+            scale = 1
+        ) {
+
+            ctx.save();
+
+
+            ctx.translate(
+                x,
+                y
+            );
+
+
+            ctx.scale(
+                scale,
+                scale
+            );
+
+
+            ctx.strokeStyle =
+                "#064E3B";
+
+
+            ctx.lineWidth = 7;
+
+
+            ctx.beginPath();
+
+
+            ctx.moveTo(
+                0,
+                100
+            );
+
+
+            ctx.quadraticCurveTo(
+                -15,
+                40,
+                10,
+                0
+            );
+
+
+            ctx.stroke();
+
+
+            ctx.fillStyle =
+                "#087443";
+
+
+            const leaves = [
+
+                [-55, -5, -20, -25],
+
+                [-45, -25, -10, -45],
+
+                [-10, -25, 15, -60],
+
+                [15, -20, 55, -45],
+
+                [20, 0, 65, -5]
+
+            ];
+
+
+            leaves.forEach(
+                l => {
+
+                    ctx.beginPath();
+
+
+                    ctx.ellipse(
+                        l[0],
+                        l[1],
+                        45,
+                        10,
+                        Math.atan2(
+                            l[3] - l[1],
+                            l[2] - l[0]
+                        ),
+                        0,
+                        Math.PI * 2
+                    );
+
+
+                    ctx.fill();
+
+                }
+            );
+
+
+            ctx.restore();
+        }
+
+
+
+        function drawWaves(y) {
+
+            ctx.strokeStyle =
+                "#08704D";
+
+
+            ctx.lineWidth = 3;
+
+
+            for (
+                let i = 0;
+                i < 3;
+                i++
+            ) {
+
+
+                ctx.beginPath();
+
+
+                for (
+                    let x = 0;
+                    x <= 900;
+                    x += 20
+                ) {
+
+
+                    const yy =
+                        y +
+                        i * 12 +
+                        Math.sin(x / 20) * 4;
+
+
+                    if (x === 0)
+                        ctx.moveTo(
+                            x,
+                            yy
+                        );
+
+                    else
+                        ctx.lineTo(
+                            x,
+                            yy
+                        );
+
+                }
+
+
+                ctx.stroke();
+
+            }
+
+        }
+
+
+
+
+        function updateBarcode() {
+
+            generateBarcode();
+
+        }
+
+
+        function generateBarcode() {
+
+            const value =
+                document.getElementById(
+                    "inputID"
+                ).value.trim();
+
+
+            if (!value) {
+
+                barcodeImage = null;
+
+                render();
+
+                return;
+
+            }
+
+
+            const barcodeCanvas =
+                document.createElement(
+                    "canvas"
+                );
+
+
+            try {
+
+
+                JsBarcode(
+                    barcodeCanvas,
+                    value,
+                    {
+
+                        format:
+                            "CODE128",
+
+                        width: 3,
+
+                        height: 100,
+
+                        displayValue:
+                            false,
+
+                        margin: 0,
+
+                        lineColor:
+                            "#064E3B",
+
+                        background:
+                            "#F8EFD9"
+
+                    }
+                );
+
+
+                const img =
+                    new Image();
+
+
+                img.onload =
+                    function () {
+
+                        barcodeImage =
+                            img;
+
+                        render();
+
+                    };
+
+
+                img.src =
+                    barcodeCanvas.toDataURL(
+                        "image/png"
+                    );
+
+
+            }
+
+            catch (error) {
+
+                console.error(
+                    "Barcode error:",
+                    error
+                );
+
+
+                barcodeImage =
+                    null;
+
+
+                render();
+
+            }
+
+        }
+
+
+        function render() {
+
+
+            const name =
+                document.getElementById(
+                    "inputName"
+                ).value ||
+                "YOUR NAME";
+
+
+            const stack =
+                document.getElementById(
+                    "inputStack"
+                ).value ||
+                "FULL STACK DEVELOPER";
+
+
+            const title =
+                document.getElementById(
+                    "inputTitle"
+                ).value ||
+                "TERMINAL WIZARD";
+
+
+            const builderID =
+                document.getElementById(
+                    "inputID"
+                ).value ||
+                "HH-GOA-7757";
+
+
+            const eventDate =
+                document.getElementById(
+                    "inputDate"
+                ).value ||
+                "28 - 31 OCT 2026";
+
+
+            const beach1 =
+                document.getElementById(
+                    "bag1"
+                ).value ||
+                "COCONUT";
+
+
+            const beach2 =
+                document.getElementById(
+                    "bag2"
+                ).value ||
+                "VS CODE";
+
+
+            const beach3 =
+                document.getElementById(
+                    "bag3"
+                ).value ||
+                "LO-FI BEATS";
+
+
+            ctx.fillStyle =
+                "#F8EFD9";
+
+
+            ctx.fillRect(
+                0,
+                0,
+                900,
+                1200
+            );
+
+
+
+
+            ctx.fillStyle =
+                "#063C2B";
+
+
+            roundedRect(
+                5,
+                5,
+                890,
+                1190,
+                45
+            );
+
+
+            ctx.fillStyle =
+                "#F8EFD9";
+
+
+            roundedRect(
+                18,
+                18,
+                864,
+                1164,
+                38
+            );
+
+
+            ctx.strokeStyle =
+                "#F4B400";
+
+
+            ctx.lineWidth = 5;
+
+
+            ctx.beginPath();
+
+
+            ctx.roundRect(
+                35,
+                35,
+                830,
+                1130,
+                30
+            );
+
+
+            ctx.stroke();
+
+
+
+            ctx.fillStyle =
+                "#E91E63";
+
+
+            roundedRect(
+                340,
+                20,
+                220,
+                120,
+                0
+            );
+
+
+            ctx.fillStyle =
+                "#FFD23F";
+
+
+            ctx.textAlign =
+                "center";
+
+
+            ctx.font =
+                "bold 22px Arial";
+
+
+            ctx.fillText(
+                "🌴",
+                450,
+                48
+            );
+
+
+            ctx.font =
+                "bold 31px Arial";
+
+
+            ctx.fillText(
+                "HH GOA",
+                450,
+                86
+            );
+
+
+            ctx.font =
+                "bold 25px Arial";
+
+
+            ctx.fillText(
+                "2026",
+                450,
+                118
+            );
+
+
+
+
+            ctx.fillStyle =
+                "#F4B400";
+
+
+            drawStar(
+                100,
+                185,
+                13
+            );
+
+
+            drawStar(
+                790,
+                190,
+                13
+            );
+
+
+            drawStar(
+                150,
+                350,
+                9
+            );
+
+
+            drawStar(
+                760,
+                360,
+                10
+            );
+
+
+            drawStar(
+                100,
+                530,
+                8
+            );
+
+
+            drawStar(
+                800,
+                530,
+                8
+            );
+
+
+
+            ctx.textAlign =
+                "center";
+
+
+            ctx.fillStyle =
+                "#073C2C";
+
+
+            ctx.font =
+                "800 54px Georgia";
+
+
+            ctx.fillText(
+                "HACKER",
+                275,
+                210
+            );
+
+
+            ctx.fillStyle =
+                "#E91E63";
+
+
+            ctx.font =
+                "bold 48px Arial";
+
+
+            ctx.fillText(
+                "गोवा",
+                450,
+                210
+            );
+
+
+            ctx.fillStyle =
+                "#073C2C";
+
+
+            ctx.font =
+                "800 54px Georgia";
+
+
+            ctx.fillText(
+                "HOUSE",
+                650,
+                210
+            );
+
+
+            /* DATE */
+
+            ctx.fillStyle =
+                "#E91E63";
+
+
+            ctx.font =
+                "bold 15px Arial";
+
+
+            ctx.fillText(
+                eventDate,
+                450,
+                245
+            );
+
+
+            const cx = 450;
+
+            const cy = 445;
+
+            const radius = 185;
+
+
+            ctx.fillStyle =
+                "#F4B400";
+
+
+            ctx.beginPath();
+
+
+            ctx.arc(
+                cx,
+                cy,
+                radius + 16,
+                0,
+                Math.PI * 2
+            );
+
+
+            ctx.fill();
+
+
+            ctx.fillStyle =
+                "#E91E63";
+
+
+            ctx.beginPath();
+
+
+            ctx.arc(
+                cx,
+                cy,
+                radius + 8,
+                0,
+                Math.PI * 2
+            );
+
+
+            ctx.fill();
+
+
+            ctx.fillStyle =
+                "#F8EFD9";
+
+
+            ctx.beginPath();
+
+
+            ctx.arc(
+                cx,
+                cy,
+                radius + 3,
+                0,
+                Math.PI * 2
+            );
+
+
+            ctx.fill();
+
+
+            ctx.save();
+
+
+            ctx.beginPath();
+
+
+            ctx.arc(
+                cx,
+                cy,
+                radius,
+                0,
+                Math.PI * 2
+            );
+
+
+            ctx.clip();
+
+
+            if (userImage) {
+
+
+                drawImageCover(
+                    userImage,
+                    cx - radius,
+                    cy - radius,
+                    radius * 2,
+                    radius * 2
+                );
+
+
+            }
+
+            else {
+
+
+                ctx.fillStyle =
+                    "#D8D2BF";
+
+
+                ctx.fillRect(
+                    cx - radius,
+                    cy - radius,
+                    radius * 2,
+                    radius * 2
+                );
+
+
+                ctx.fillStyle =
+                    "#555";
+
+
+                ctx.font =
+                    "bold 22px Arial";
+
+
+                ctx.textAlign =
+                    "center";
+
+
+                ctx.fillText(
+                    "UPLOAD PHOTO",
+                    cx,
+                    cy
+                );
+
+            }
+
+
+            ctx.restore();
+
+            drawPalm(
+                90,
+                430,
+                0.8
+            );
+
+
+            drawPalm(
+                810,
+                420,
+                0.8
+            );
+
+
+
+            ctx.save();
+
+
+            ctx.translate(
+                735,
+                420
+            );
+
+
+            ctx.rotate(
+                0.12
+            );
+
+
+            ctx.fillStyle =
+                "#FFD72E";
+
+
+            roundedRect(
+                -75,
+                -45,
+                150,
+                90,
+                12
+            );
+
+
+            ctx.fillStyle =
+                "#073C2C";
+
+
+            ctx.font =
+                "bold 22px Arial";
+
+
+            ctx.textAlign =
+                "center";
+
+
+            ctx.fillText(
+                "LET'S",
+                0,
+                -5
+            );
+
+
+            ctx.fillText(
+                "BUILD!",
+                0,
+                23
+            );
+
+
+            ctx.restore();
+
+
+
+            ctx.fillStyle =
+                "#064E3B";
+
+
+            roundedRect(
+                120,
+                660,
+                660,
+                82,
+                22
+            );
+
+
+            ctx.strokeStyle =
+                "#F4B400";
+
+
+            ctx.lineWidth = 3;
+
+
+            ctx.beginPath();
+
+
+            ctx.roundRect(
+                120,
+                660,
+                660,
+                82,
+                22
+            );
+
+
+            ctx.stroke();
+
+
+            ctx.fillStyle =
+                "#FFFFFF";
+
+
+            ctx.font =
+                "bold 31px Arial";
+
+
+            ctx.textAlign =
+                "center";
+
+
+            ctx.fillText(
+                name.toUpperCase(),
+                450,
+                712
+            );
+
+
+
+            ctx.fillStyle =
+                "#FFD22E";
+
+
+            roundedRect(
+                205,
+                770,
+                490,
+                58,
+                18
+            );
+
+
+            ctx.strokeStyle =
+                "#E6512E";
+
+
+            ctx.lineWidth = 3;
+
+
+            ctx.beginPath();
+
+
+            ctx.roundRect(
+                205,
+                770,
+                490,
+                58,
+                18
+            );
+
+
+            ctx.stroke();
+
+
+            ctx.fillStyle =
+                "#C43A35";
+
+
+            ctx.font =
+                "bold 20px Georgia";
+
+
+            ctx.fillText(
+                "⚡ " +
+                stack.toUpperCase() +
+                " ⚡",
+                450,
+                806
+            );
+
+
+            ctx.strokeStyle =
+                "#D78A76";
+
+
+            ctx.lineWidth = 2;
+
+
+            ctx.setLineDash([
+                6,
+                6
+            ]);
+
+
+            ctx.beginPath();
+
+
+            ctx.moveTo(
+                300,
+                860
+            );
+
+
+            ctx.lineTo(
+                300,
+                1070
+            );
+
+
+            ctx.moveTo(
+                600,
+                860
+            );
+
+
+            ctx.lineTo(
+                600,
+                1070
+            );
+
+
+            ctx.stroke();
+
+
+            ctx.setLineDash([]);
+
+
+
+            ctx.fillStyle =
+                "#073C2C";
+
+
+            ctx.font =
+                "bold 16px Arial";
+
+
+            ctx.textAlign =
+                "center";
+
+
+            ctx.fillText(
+                "✦ BUILDER CLASS ✦",
+                150,
+                875
+            );
+
+
+            ctx.fillStyle =
+                "#E91E63";
+
+
+            ctx.font =
+                "bold 23px Arial";
+
+
+            ctx.fillText(
+                title.toUpperCase(),
+                150,
+                915
+            );
+
+
+            /* decorative badge */
+
+            ctx.fillStyle =
+                "#064E3B";
+
+
+            roundedRect(
+                70,
+                945,
+                160,
+                115,
+                15
+            );
+
+
+            ctx.fillStyle =
+                "#FFD22E";
+
+
+            ctx.font =
+                "bold 20px Arial";
+
+
+            ctx.fillText(
+                "BUILD",
+                150,
+                980
+            );
+
+
+            ctx.fillText(
+                "SHIP",
+                150,
+                1010
+            );
+
+
+            ctx.fillText(
+                "REPEAT",
+                150,
+                1040
+            );
+
+
+
+            ctx.fillStyle =
+                "#073C2C";
+
+
+            ctx.font =
+                "bold 16px Arial";
+
+
+            ctx.fillText(
+                "✦ BEACH BAG ✦",
+                450,
+                875
+            );
+
+
+            ctx.textAlign =
+                "left";
+
+
+            ctx.font =
+                "18px Arial";
+
+
+            ctx.fillText(
+                "🥥  " +
+                beach1.toUpperCase(),
+                355,
+                920
+            );
+
+
+            ctx.fillText(
+                "💻  " +
+                beach2.toUpperCase(),
+                355,
+                960
+            );
+
+
+            ctx.fillText(
+                "🎧  " +
+                beach3.toUpperCase(),
+                355,
+                1000
+            );
+
+
+
+            ctx.fillStyle =
+                "#F4B400";
+
+
+            ctx.beginPath();
+
+
+            ctx.arc(
+                450,
+                1060,
+                55,
+                Math.PI,
+                Math.PI * 2
+            );
+
+
+            ctx.fill();
+
+
+            ctx.fillStyle =
+                "#E91E63";
+
+
+            ctx.fillRect(
+                390,
+                1060,
+                120,
+                7
+            );
+
+
+
+
+
+            ctx.textAlign =
+                "center";
+
+
+            ctx.fillStyle =
+                "#073C2C";
+
+
+            ctx.font =
+                "bold 16px Arial";
+
+
+            ctx.fillText(
+                "✦ CURRENTLY SHIPPING ✦",
+                750,
+                875
+            );
+
+
+            ctx.fillStyle =
+                "#E91E63";
+
+
+            ctx.font =
+                "bold 24px Arial";
+
+
+            ctx.fillText(
+                "BUILDING",
+                750,
+                920
+            );
+
+
+            ctx.fillText(
+                "THE FUTURE",
+                750,
+                950
+            );
+
+
+            /* BUILDER ID */
+
+            ctx.fillStyle =
+                "#073C2C";
+
+
+            ctx.font =
+                "bold 15px Arial";
+
+
+            ctx.fillText(
+                "BUILDER ID",
+                750,
+                1000
+            );
+
+
+            ctx.font =
+                "bold 17px monospace";
+
+
+            ctx.fillText(
+                builderID,
+                750,
+                1030
+            );
+
+
+
+            if (barcodeImage) {
+
+
+                ctx.drawImage(
+                    barcodeImage,
+                    675,
+                    1045,
+                    150,
+                    55
+                );
+
+
+            }
+
+            else {
+
+
+                ctx.fillStyle =
+                    "#064E3B";
+
+
+                ctx.fillRect(
+                    675,
+                    1045,
+                    150,
+                    55
+                );
+
+            }
+
+
+
+            ctx.fillStyle =
+                "#064E3B";
+
+
+            ctx.fillRect(
+                40,
+                1110,
+                820,
+                70
+            );
+
+
+            drawWaves(
+                1130
+            );
+
+
+
+
+            ctx.fillStyle =
+                "#E91E63";
+
+
+            ctx.beginPath();
+
+
+            ctx.moveTo(
+                260,
+                1095
+            );
+
+
+            ctx.lineTo(
+                640,
+                1095
+            );
+
+
+            ctx.lineTo(
+                615,
+                1150
+            );
+
+
+            ctx.lineTo(
+                285,
+                1150
+            );
+
+
+            ctx.closePath();
+
+
+            ctx.fill();
+
+
+            ctx.fillStyle =
+                "#FFFFFF";
+
+
+            ctx.font =
+                "bold 25px Arial";
+
+
+            ctx.textAlign =
+                "center";
+
+
+            ctx.fillText(
+                "✦ #FRAMEINGOA ✦",
+                450,
+                1130
+            );
+
+
+            ctx.save();
+
+
+            ctx.translate(
+                60,
+                480
+            );
+
+
+            ctx.rotate(
+                -Math.PI / 2
+            );
+
+
+            ctx.fillStyle =
+                "#E91E63";
+
+
+            ctx.font =
+                "bold 18px Arial";
+
+
+            ctx.fillText(
+                eventDate,
+                0,
+                0
+            );
+
+
+            ctx.restore();
+
+
+
+            ctx.save();
+
+
+            ctx.translate(
+                840,
+                500
+            );
+
+
+            ctx.rotate(
+                Math.PI / 2
+            );
+
+
+            ctx.fillStyle =
+                "#E91E63";
+
+
+            ctx.font =
+                "bold 18px Arial";
+
+
+            ctx.fillText(
+                "GOA • INDIA",
+                0,
+                0
+            );
+
+
+            ctx.restore();
+
+        }
+
+
+
+
+        function downloadImage() {
+
+
+            const link =
+                document.createElement(
+                    "a"
+                );
+
+
+            const name =
+                document.getElementById(
+                    "inputName"
+                ).value
+                    .trim()
+                    .replace(
+                        /\s+/g,
+                        "_"
+                    ) ||
+                "Builder";
+
+
+            link.download =
+                "HH_Goa_2026_" +
+                name +
+                ".png";
+
+
+            link.href =
+                canvas.toDataURL(
+                    "image/png"
+                );
+
+
+            link.click();
+
+        }
+
+
+
+
+        function shareToX() {
+
+            const nameInput =
+                document.getElementById(
+                    "inputName"
+                );
+
+            const name =
+                nameInput ?
+                nameInput.value.trim() :
+                "";
+
+            const nameStr =
+                (name && name !== "YOUR NAME") ?
+                ` by ${name}` :
+                "";
+
+            const tweetText =
+                encodeURIComponent(
+                    `I just generated my official Builder Badge${nameStr} for Hacker House Goa 2026! 🌴🚀\n\nSee you in Goa! #HHGoa2026 #HackerHouseGoa @HackerHouseGoa`
+                );
+
+            window.open(
+                `https://x.com/intent/post?text=${tweetText}`,
+                '_blank'
+            );
+
+        }
+
+
+
+
+        function resetBadge() {
+
+
+            document.getElementById(
+                "inputName"
+            ).value =
+                "YOUR NAME";
+
+
+            document.getElementById(
+                "inputStack"
+            ).value =
+                "FULL STACK DEVELOPER";
+
+
+            document.getElementById(
+                "inputTitle"
+            ).value =
+                "TERMINAL WIZARD";
+
+
+            document.getElementById(
+                "inputID"
+            ).value =
+                "HH-GOA-7757";
+
+
+            document.getElementById(
+                "inputDate"
+            ).value =
+                "28 - 31 OCT 2026";
+
+
+            document.getElementById(
+                "bag1"
+            ).value =
+                "COCONUT";
+
+
+            document.getElementById(
+                "bag2"
+            ).value =
+                "VS CODE";
+
+
+            document.getElementById(
+                "bag3"
+            ).value =
+                "LO-FI BEATS";
+
+
+            document.getElementById(
+                "imageInput"
+            ).value =
+                "";
+
+
+            document.getElementById(
+                "uploadLabel"
+            ).innerText =
+                "Click to upload your photo";
+
+
+            userImage = null;
+
+
+            generateBarcode();
+
+
+            render();
+
+        }
+
+
+
+
+
+        window.addEventListener(
+            "load",
+            function () {
+
+                generateBarcode();
+
+                render();
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
